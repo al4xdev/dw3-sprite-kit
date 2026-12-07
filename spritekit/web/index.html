@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dw3-sprite-kit</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <strong id="title">dw3-sprite-kit</strong>
+  <span id="status" class="muted"></span>
+  <span class="grow"></span>
+  <button id="btn-import" title="Bring drawings in from an export">Import…</button>
+  <button id="btn-check" title="Check the project against the game">Check</button>
+  <button id="btn-build" title="Write the data mod (mod.json + pack) into the project's build/">Build pack</button>
+  <button id="btn-install" title="Build, then copy the data mod into the game's settings directory">Install</button>
+  <button id="btn-play" title="Build, then start the game with the pack">Try in game</button>
+  <button id="btn-settings" title="Name, author, the game's path">Settings</button>
+</header>
+
+<main>
+  <div id="left">
+    <label id="show-all"><input type="checkbox" id="opt-all"> every animation (also the unnamed)</label>
+    <nav id="actions"></nav>
+  </div>
+
+  <section id="work">
+    <div id="action-head">
+      <h2 id="action-name">Pick an animation</h2>
+      <div id="dirs"></div>
+    </div>
+    <div id="strip"></div>
+
+    <div id="editor-row">
+      <div id="tools">
+        <div class="tool-group">
+          <button data-tool="pencil" class="tool on" title="Pencil (B)">✎</button>
+          <button data-tool="eraser" class="tool" title="Eraser (E)">⌫</button>
+          <button data-tool="fill" class="tool" title="Fill (G)">▧</button>
+          <button data-tool="picker" class="tool" title="Pick a colour (I, or right click)">⊙</button>
+          <button data-tool="move" class="tool" title="Move the drawing (M, or arrow keys)">✥</button>
+        </div>
+        <div class="tool-group">
+          <button id="btn-undo" title="Undo (Ctrl+Z)">↶</button>
+          <button id="btn-redo" title="Redo (Ctrl+Y)">↷</button>
+          <button id="btn-flip" title="Mirror this step left-right">⇋</button>
+          <button id="btn-clear-step" title="Clear this step: the game's frame stays there">✕</button>
+        </div>
+        <div id="palette"></div>
+        <label><input type="checkbox" id="opt-ref" checked> the game's frame under it</label>
+        <label><input type="checkbox" id="opt-onion"> the previous step</label>
+        <label><input type="checkbox" id="opt-grid" checked> grid</label>
+        <label>zoom <input type="range" id="opt-zoom" min="4" max="16" value="10"></label>
+      </div>
+      <div id="canvas-wrap"><canvas id="canvas"></canvas></div>
+      <div id="side">
+        <h3>Preview</h3>
+        <canvas id="anim"></canvas>
+        <label><input type="checkbox" id="opt-mirror"> facing east (mirrored)</label>
+        <label><input type="checkbox" id="opt-anim-ref"> the game's own</label>
+        <div id="info" class="muted"></div>
+        <h3>This direction</h3>
+        <button id="btn-copy" title="Copy this direction's drawings to another animation">Copy to…</button>
+        <button id="btn-clear-dir" title="Clear every step of this direction">Clear direction</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h3 id="dlg-title"></h3>
+    <div id="dlg-body"></div>
+    <div class="dlg-buttons"><button value="cancel">Close</button><button id="dlg-ok" value="ok">OK</button></div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

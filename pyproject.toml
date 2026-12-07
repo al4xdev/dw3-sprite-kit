@@ -1,0 +1,21 @@
+[project]
+name = "dw3-sprite-kit"
+version = "0.1.0"
+description = "Draw, import, check and pack hand-drawn field sprites for Digimon World 3: Definitive Edition (dw2003recomp)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["pillow>=10"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]  # 1.x (FastMCP) and 2.x (MCPServer) both work
+
+[project.scripts]
+dw3-sprite-kit = "spritekit.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["spritekit"]

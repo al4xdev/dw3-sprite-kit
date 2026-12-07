@@ -1,0 +1,10 @@
+.venv
+__pycache__
+*.egg-info
+dist
+# art and discs never go in this repository: projects live outside it
+projects/
+*.dwsp
+*.bin
+*.cue
+uv.lock
